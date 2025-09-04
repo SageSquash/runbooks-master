@@ -1,0 +1,77 @@
+groups:
+- name: Primary Database WAL Generation Saturation
+  rules:
+  - alert: PrimaryDatabaseWALGenerationSaturationSustainedOver150MBS
+    expr: |
+      rate(pg_xlog_position_bytes{env="gprd", type=~"(patroni|patroni-sec|patroni-ci|patroni-registry)", shard="default"}[5m]) > (150 * 1024 * 1024)
+      and on (fqdn)
+      pg_replication_is_replica == 0
+    for: 1s
+    labels:
+      team: database_frameworks
+      severity: s3
+      alert_type: cause
+    annotations:
+      title: "Sustained Primary Database WAL Generation over 150mb/s on {{ $labels.type }} cluster"
+      runbook: docs/patroni/postgres.md#replication-is-lagging-or-has-stopped
+      description: |
+          This alert means Postgres Write Ahead Log (WAL) Generation is exceeding 150 MB/s (over [5m]) on the primary server of the {{ $labels.type }} cluster.
+          High WAL Generation could be caused by many things; query pattern changes, processes modifying large amounts of data, database maintenance etc. Also this is a saturation metric which we will slowly tip toe up to over time, and without other invention this alert will page more frequently as we run out of headroom.
+          High WAL Generation is sign of an impending saturation limit with WAL Reciever and/or WAL apply. We theorize that at 150 MB/s (over [5m]) WAL Generation the replicas will not able to recieve and apply the data fast enough to keep up with generation leading to saturation-induced replication lag.
+          Replication lag means the data on the replicas will be stale compared to the data on the primaries. This could lead to the loadbalancer keeping sticky reads on the primary longer (more load on primary) or if the replication lag gets older than 2 minutes the loadbalancer will redirect all read traffic to primary (even more load on primary). Finally, there could be data loss if an unexpected failover was to occur.
+          Its also worth noting that on the replicas both CPU and disk IO increases with WAL Generation rate, regardless of the content of that WAL data.
+          The recipiant should investigate what could have caused the WAL spike, and whether the spike is a early warning sign of an impending saturation limit with WAL Reciever and/or WAL apply.
+  - alert: PrimaryDatabaseWALGenerationSaturationSpike
+    expr: |
+        (
+          (
+              (max_over_time(rate(pg_xlog_position_bytes{env="gprd", type=~"(patroni|patroni-sec|patroni-ci|patroni-registry)"}[5m])[60m:]) >= (100 * 1024 * 1024))
+              -
+              avg_over_time(rate(pg_xlog_position_bytes{env="gprd", type=~"(patroni|patroni-sec|patroni-ci|patroni-registry)"}[5m])[1d:])
+          ) /
+          stddev_over_time(rate(pg_xlog_position_bytes{env="gprd", type=~"(patroni|patroni-sec|patroni-ci|patroni-registry)"}[5m])[1d:])
+          and on (fqdn) (pg_replication_is_replica == 0)
+        ) > 3.5
+    for: 1s
+    labels:
+      team: database_frameworks
+      severity: s3
+      alert_type: cause
+    annotations:
+      title: "Primary Database WAL Generation Spike on {{ $labels.type }} cluster"
+      runbook: docs/patroni/postgres.md#replication-is-lagging-or-has-stopped
+      description: |
+          This alert means Postgres Write Ahead Log (WAL) Generation has had a spike on the primary server of the {{ $labels.type }} cluster.
+          High WAL Generation could be caused by many things; query pattern changes, processes modifying large amounts of data, database maintenance etc. Also this is a saturation metric which we will slowly tip toe up to over time, and without other invention this alert will page more frequently as we run out of headroom.
+          High WAL Generation is sign of an impending saturation limit with WAL Reciever and/or WAL apply. We theorize that at 150 MB/s (over [5m]) WAL Generation the replicas will not able to recieve and apply the data fast enough to keep up with generation leading to saturation-induced replication lag.
+          While 150 MB/s is our theorical Hard SLO, we also want to alert on spikes as we noticed they predict imminent (WAL) Generation exceeding 150 MB/s (over [5m]) and to get a better understanding of WAL Generation.
+          Replication lag means the data on the replicas will be stale compared to the data on the primaries. This could lead to the loadbalancer keeping sticky reads on the primary longer (more load on primary) or if the replication lag gets older than 2 minutes the loadbalancer will redirect all read traffic to primary (even more load on primary). Finally, there could be data loss if an unexpected failover was to occur.
+          Its also worth noting that on the replicas both CPU and disk IO increases with WAL Generation rate, regardless of the content of that WAL data.
+          The recipiant should investigate what could have caused the WAL spike, and whether the spike is a early warning sign of an impending saturation limit with WAL Reciever and/or WAL apply.
+  - alert: PrimaryDatabaseWALGenerationSaturationSpikeOver120MBS
+    expr: |
+      (
+        (
+            (max_over_time(rate(pg_xlog_position_bytes{env="gprd", type=~"(patroni|patroni-sec|patroni-ci|patroni-registry)"}[5m])[60m:]) >= (120 * 1024 * 1024))
+            -
+            avg_over_time(rate(pg_xlog_position_bytes{env="gprd", type=~"(patroni|patroni-sec|patroni-ci|patroni-registry)"}[5m])[1d:])
+        ) /
+        stddev_over_time(rate(pg_xlog_position_bytes{env="gprd", type=~"(patroni|patroni-sec|patroni-ci|patroni-registry)"}[5m])[1d:])
+        and on (fqdn) (pg_replication_is_replica == 0)
+      ) > 3.5
+    for: 1s
+    labels:
+      team: database_frameworks
+      severity: s3
+      alert_type: cause
+    annotations:
+      title: "Primary Database WAL Generation Spike on {{ $labels.type }} cluster exceeded 120 MB/s"
+      runbook: docs/patroni/postgres.md#replication-is-lagging-or-has-stopped
+      description: |
+        This alert means Postgres Write Ahead Log (WAL) Generation has had a spike on the primary server of the {{ $labels.type }} cluster.
+        High WAL Generation could be caused by many things; query pattern changes, processes modifying large amounts of data, database maintenance etc. Also this is a saturation metric which we will slowly tip toe up to over time, and without other invention this alert will page more frequently as we run out of headroom.
+        High WAL Generation is sign of an impending saturation limit with WAL Reciever and/or WAL apply. We theorize that at 150 MB/s (over [5m]) WAL Generation the replicas will not able to recieve and apply the data fast enough to keep up with generation leading to saturation-induced replication lag.
+        While 150 MB/s is our theorical Hard SLO, we also want to alert on spikes as we noticed they predict imminent (WAL) Generation exceeding 150 MB/s (over [5m]) and to get a better understanding of WAL Generation.
+        Replication lag means the data on the replicas will be stale compared to the data on the primaries. This could lead to the loadbalancer keeping sticky reads on the primary longer (more load on primary) or if the replication lag gets older than 2 minutes the loadbalancer will redirect all read traffic to primary (even more load on primary). Finally, there could be data loss if an unexpected failover was to occur.
+        Its also worth noting that on the replicas both CPU and disk IO increases with WAL Generation rate, regardless of the content of that WAL data.
+        The recipiant should investigate what could have caused the WAL spike, and whether the spike is a early warning sign of an impending saturation limit with WAL Reciever and/or WAL apply.

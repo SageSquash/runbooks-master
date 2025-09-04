@@ -1,0 +1,678 @@
+teams:
+  - name: sre_reliability
+    url: https://about.gitlab.com/handbook/engineering/infrastructure/team/reliability/#core-infra
+    slack_channel: production
+    engagement_policy:
+    oncall_schedule: https://gitlab.pagerduty.com/schedules#P22HQSG
+    pagerduty_service: GitLab Production
+
+  - name: create
+    url: https://about.gitlab.com/handbook/engineering/development/dev/create/
+    slack_channel: g_create
+    engagement_policy: # Link to doc that talks about engagement and escalation policy
+    oncall_schedule: # Link to pagerduty oncall schedule
+
+  - name: deploy_environments
+    url: https://handbook.gitlab.com/handbook/engineering/development/ops/deploy/environments/
+    slack_channel: g_environments
+    slack_alerts_channel: feed_alerts_configure
+    product_stage_group: environments
+    send_slo_alerts_to_team_slack_channel: true
+    send_error_budget_weekly_to_slack: true
+    slack_error_budget_channel: cd-section
+    engagement_policy: # Link to doc that talks about engagement and escalation policy
+    oncall_schedule: # Link to pagerduty oncall schedule
+    # product_stage_group: deploy_environments
+    # ignored_components:
+    # - graphql_query
+
+  - name: geo
+    url: https://about.gitlab.com/handbook/engineering/dev-backend/geo/
+    slack_channel: g_geo
+    engagement_policy: # Link to doc that talks about engagement and escalation policy
+    oncall_schedule: # Link to pagerduty oncall schedule
+    product_stage_group: geo
+    ignored_components:
+      - graphql_query
+
+  - name: gitaly
+    url: https://about.gitlab.com/handbook/engineering/dev-backend/gitaly/
+    manager: jcaigitlab
+    slack_alerts_channel: gitaly-alerts
+    product_stage_group: gitaly
+    pagerduty_service: Gitaly
+    ignored_components:
+      - graphql_query
+
+  - name: manage
+    url: https://about.gitlab.com/handbook/engineering/dev-backend/manage/
+    slack_channel: g_manage
+    engagement_policy: # Link to doc that talks about engagement and escalation policy
+    oncall_schedule: # Link to pagerduty oncall schedule
+
+  - name: plan
+    url: https://about.gitlab.com/handbook/engineering/dev-backend/manage/
+    slack_channel: s_plan
+    engagement_policy: # Link to doc that talks about engagement and escalation policy
+    oncall_schedule: # Link to pagerduty oncall schedule
+
+  - name: support
+    url: https://about.gitlab.com/handbook/support/
+    slack_channel: support_gitlab-com
+    engagement_policy: # Link to doc that talks about engagement and escalation policy
+    oncall_schedule: https://gitlab.pagerduty.com/schedules#PIQ317K
+
+  - name: container_registry
+    url: https://about.gitlab.com/handbook/engineering/development/ops/package/container-registry/
+    slack_channel: g_container-registry
+    slack_alerts_channel: g_container-registry_alerts
+    send_slo_alerts_to_team_slack_channel: true
+    product_stage_group: container_registry
+    send_error_budget_weekly_to_slack: true
+    slack_error_budget_channel: ci-section
+    ignored_components:
+      - graphql_query
+
+  - name: package_registry
+    url: https://about.gitlab.com/handbook/engineering/development/ops/package/package-registry/
+    slack_channel: g_package-registry
+    slack_alerts_channel: g_package-registry_alerts
+    send_slo_alerts_to_team_slack_channel: true
+    product_stage_group: package_registry
+    send_error_budget_weekly_to_slack: true
+    slack_error_budget_channel: ci-section
+    ignored_components:
+      - graphql_query
+
+  - name: runner
+    product_stage_group: runner
+    slack_alerts_channel: alerts-ci-cd
+    send_error_budget_weekly_to_slack: true
+    slack_error_budget_channel: ci-section
+    ignored_components:
+      - graphql_query
+
+  - name: runners_platform
+    url: https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/production-engineering/runners-platform/
+    manager: kkyrala
+    label: team::Runners Platform
+    product_stage_group: runners_platform
+    slack_channel: g_runners_platform
+    send_slo_alerts_to_team_slack_channel: true
+    slack_alerts_channel: g_runners_platform
+    ignored_components:
+      - graphql_query
+
+  # From https://gitlab.com/gitlab-com/gl-infra/scalability/-/issues/344
+  - name: gitlab-pages
+    slack_alerts_channel: gitlab-pages
+
+  - name: data-analytics
+    url: https://about.gitlab.com/handbook/business-ops/data-team/platform/
+    slack_channel: data-engineering
+    slack_alerts_channel: data-prom-alerts
+    oncall_schedule: https://about.gitlab.com/handbook/business-ops/data-team/how-we-work/duties/
+
+  # Workhorse is a virtual team
+  - name: workhorse
+    slack_alerts_channel: workhorse
+
+  # Rapid Action Intercom
+  - name: rapid-action-intercom
+    slack_alerts_channel: rapid-action-intercom
+
+  - name: pipeline_validation
+    slack_alerts_channel: f_pipeline_validation_service
+    send_slo_alerts_to_team_slack_channel: true
+
+  - name: anti_abuse
+    slack_alerts_channel: feed_pipeline_abuse_alerts
+    send_slo_alerts_to_team_slack_channel: true
+
+  - name: subtransaction_troubleshooting
+    slack_alerts_channel: subtransaction_troubleshooting
+    send_slo_alerts_to_team_slack_channel: true
+
+  - name: authentication
+    slack_alerts_channel: g_sscs_authentication
+    slack_error_budget_channel: g_sscs_authentication
+    send_error_budget_weekly_to_slack: true
+    send_slo_alerts_to_team_slack_channel: false
+    product_stage_group: authentication
+    ignored_components:
+      - graphql_query
+
+  - name: authorization
+    slack_alerts_channel: g_sscs_authorization
+    slack_error_budget_channel: g_sscs_authorization
+    send_error_budget_weekly_to_slack: true
+    send_slo_alerts_to_team_slack_channel: false
+    product_stage_group: authorization
+    ignored_components:
+      - graphql_query
+
+  - name: authorization_spamcheck
+    slack_alerts_channel: feed_spamcheck_alerts
+    send_slo_alerts_to_team_slack_channel: true
+
+  - name: global_search
+    manager: changzhengliu
+    label: group::global search
+    slack_alerts_channel: g_global_search_alerts
+    slack_error_budget_channel: g_global_search
+    send_error_budget_weekly_to_slack: true
+    product_stage_group: global_search
+    alerts:
+      - gstg
+    ignored_components:
+      - graphql_query
+
+  - name: activation
+    product_stage_group: activation
+    slack_error_budget_channel: g_activation
+    send_error_budget_weekly_to_slack: true
+    ignored_components:
+      - graphql_query
+
+  - name: code_creation
+    url: https://about.gitlab.com/handbook/engineering/development/dev/create/code_creation/
+    manager: dsatcher
+    label: group::code creation
+    slack_alerts_channel: g_mlops-alerts
+    product_stage_group: code_creation
+    ignored_components:
+      - graphql_query
+      - runway_ingress # TODO: Remove when fixed: https://gitlab.com/gitlab-com/gl-infra/platform/runway/team/-/issues/174
+    slack_error_budget_channel: g_mlops-alerts
+    send_error_budget_weekly_to_slack: true
+
+  - name: duo_chat
+    url: https://handbook.gitlab.com/handbook/engineering/development/data-science/ai-powered/duo-chat/
+    manager: juan-silva
+    label: group::duo chat
+    slack_alerts_channel: g_mlops-alerts
+    product_stage_group: duo_chat
+    ignored_components:
+      - graphql_query
+    slack_error_budget_channel: duo-chat-lounge
+    send_error_budget_weekly_to_slack: true
+
+  - name: agent_foundations
+    url: https://handbook.gitlab.com/handbook/engineering/ai/agent-foundations/
+    manager: bastirehm
+    label: group::duo workflow
+    slack_alerts_channel: g_duo_agent_platform_alerts
+    product_stage_group: agent_foundations
+    ignored_components:
+      - graphql_query
+    slack_error_budget_channel: g_duo_agent_platform_alerts
+    send_error_budget_weekly_to_slack: true
+
+  - name: workflow_catalog
+    url: https://handbook.gitlab.com/handbook/engineering/ai/data-science/ai-powered/workflow-catalog/
+    manager: samdbeckham
+    label: group::workflow_catalog
+    product_stage_group: workflow_catalog
+    ignored_components:
+      - graphql_query
+
+  - name: code_review
+    url: https://handbook.gitlab.com/handbook/engineering/development/dev/create/code-review/
+    product_stage_group: code_review
+    slack_channel: g_create_code-review
+    send_error_budget_weekly_to_slack: true
+    slack_error_budget_channel: g_create_code-review
+    send_slo_alerts_to_team_slack_channel: true
+    slack_alerts_channel: g_create_code-review_alerts
+    ignored_components:
+      - graphql_query
+
+  - name: compliance
+    product_stage_group: compliance
+    slack_error_budget_channel: g_sscs_compliance
+    send_error_budget_weekly_to_slack: true
+    ignored_components:
+      - graphql_query
+
+  - name: composition_analysis
+    product_stage_group: composition_analysis
+    slack_error_budget_channel: g_ast-composition-analysis
+    send_error_budget_weekly_to_slack: true
+    ignored_components:
+      - graphql_query
+
+  - name: acquisition
+    product_stage_group: acquisition
+    slack_error_budget_channel: g_acquisition
+    send_error_budget_weekly_to_slack: true
+    ignored_components:
+      - graphql_query
+
+  - name: database_frameworks
+    product_stage_group: database_frameworks
+    slack_alerts_channel: g_database_frameworks
+    ignored_components:
+      - graphql_query
+
+  - name: dataops
+    product_stage_group: dataops
+    ignored_components:
+      - graphql_query
+
+  - name: dynamic_analysis
+    product_stage_group: dynamic_analysis
+    slack_error_budget_channel: g_ast-dynamic-analysis
+    send_error_budget_weekly_to_slack: true
+    ignored_components:
+      - graphql_query
+
+  - name: remote_development
+    url: https://handbook.gitlab.com/handbook/engineering/devops/dev/create/remote-development/
+    manager: adebayo_a
+    product_stage_group: remote_development
+    slack_channel: g_create_remote_development
+    slack_error_budget_channel: g_create_remote_development
+    send_error_budget_weekly_to_slack: true
+    ignored_components:
+      - graphql_query
+
+  - name: engagement
+    product_stage_group: engagement
+    slack_error_budget_channel:
+      - g_engagement
+    send_error_budget_weekly_to_slack: true
+    ignored_components:
+      - graphql_query
+
+  - name: import
+    url: https://handbook.gitlab.com/handbook/engineering/devops/dev/create/import/
+    manager: adebayo_a
+    product_stage_group: import
+    slack_channel: g_import
+    slack_error_budget_channel: g_import
+    send_error_budget_weekly_to_slack: true
+    ignored_components:
+      - graphql_query
+
+  - name: provision
+    product_stage_group: provision
+    ignored_components:
+      - graphql_query
+
+  - name: mlops
+    product_stage_group: mlops
+    ignored_components:
+      - graphql_query
+
+  - name: mobile_devops
+    product_stage_group: mobile_devops
+    ignored_components:
+      - graphql_query
+
+  - name: platform_insights
+    product_stage_group: platform_insights
+    slack_alerts_channel: g_monitor_platform_insights_infra_alerts
+    send_error_budget_weekly_to_slack: true
+    slack_error_budget_channel: s_monitor
+    alerts:
+      - gstg
+    ignored_components:
+      - graphql_query
+
+  - name: optimize
+    product_stage_group: optimize
+    slack_error_budget_channel: g_analytics_optimize
+    send_error_budget_weekly_to_slack: true
+    ignored_components:
+      - graphql_query
+
+  - name: pipeline_authoring
+    product_stage_group: pipeline_authoring
+    send_slo_alerts_to_team_slack_channel: true
+    send_error_budget_weekly_to_slack: true
+    slack_channel: g_pipeline-authoring_alerts
+    slack_error_budget_channel: ci-section
+    ignored_components:
+      - graphql_query
+
+  - name: pipeline_execution
+    product_stage_group: pipeline_execution
+    slack_channel: g_pipeline-execution
+    slack_alerts_channel: g_pipeline-execution_alerts
+    slack_error_budget_channel: ci-section
+    send_slo_alerts_to_team_slack_channel: true
+    send_error_budget_weekly_to_slack: true
+    ignored_components:
+      - graphql_query
+
+  - name: analytics_instrumentation
+    product_stage_group: analytics_instrumentation
+    slack_error_budget_channel: g_analytics_instrumentation_alerts
+    send_error_budget_weekly_to_slack: true
+    ignored_components:
+      - graphql_query
+
+  - name: product_planning
+    product_stage_group: product_planning
+    slack_alerts_channel: g_product-planning
+    slack_error_budget_channel:
+      - g_product-planning
+      - s_plan
+    send_error_budget_weekly_to_slack: true
+    ignored_components:
+      - graphql_query
+
+  - name: project_management
+    product_stage_group: project_management
+    slack_error_budget_channel:
+      - g_project-management
+      - s_plan
+    send_error_budget_weekly_to_slack: true
+    ignored_components:
+      - graphql_query
+
+  - name: organizations
+    product_stage_group: organizations
+    ignored_components:
+      - graphql_query
+    slack_alerts_channel: g_organizations
+
+  - name: source_code
+    url: https://handbook.gitlab.com/handbook/engineering/development/dev/create/source-code-be/
+    product_stage_group: source_code
+    slack_channel: g_create_source-code
+    send_error_budget_weekly_to_slack: true
+    slack_error_budget_channel: g_create_source-code
+    send_slo_alerts_to_team_slack_channel: true
+    slack_alerts_channel: g_create_source-code_alerts
+    ignored_components:
+      - graphql_query
+
+  - name: static_analysis
+    product_stage_group: static_analysis
+    slack_channel: g_ast-static-analysis
+    slack_alerts_channel: g_ast-static-analysis-alerts
+    slack_error_budget_channel: g_ast-static-analysis
+    send_error_budget_weekly_to_slack: true
+    send_slo_alerts_to_team_slack_channel: true
+
+  - name: secret_detection
+    product_stage_group: secret_detection
+    slack_error_budget_channel: g_ast-secret-detection
+    send_error_budget_weekly_to_slack: true
+    slack_alerts_channel: g_ast-secret-detection
+    send_slo_alerts_to_team_slack_channel: true
+
+  - name: pipeline_security
+    product_stage_group: pipeline_security
+    slack_channel: g_sscs_pipeline-security
+    slack_alerts_channel: g_sscs_pipeline-security_alerts
+    slack_error_budget_channel: g_sscs_pipeline-security_alerts
+    send_error_budget_weekly_to_slack: true
+    ignored_components:
+      - graphql_query
+
+  - name: security_insights
+    product_stage_group: security_insights
+    ignored_components:
+      - graphql_query
+    slack_error_budget_channel: g_srm_security_insights
+    send_error_budget_weekly_to_slack: true
+
+  - name: security_infrastructure
+    product_stage_group: security_infrastructure
+
+  - name: security_platform_management
+    product_stage_group: security_platform_management
+    slack_error_budget_channel: g_srm-security-platform-management
+    send_error_budget_weekly_to_slack: true
+
+  - name: ai_framework
+    url: https://about.gitlab.com/handbook/engineering/development/data-science/ai-framework/
+    manager: wortschi
+    label: group::ai framework
+    product_stage_group: ai_framework
+    ignored_components:
+      - graphql_query
+    slack_error_budget_channel: g_mlops-alerts
+    send_error_budget_weekly_to_slack: true
+    send_slo_alerts_to_team_slack_channel: true
+    slack_alerts_channel: g_mlops-alerts
+
+  - name: subscription_management
+    product_stage_group: subscription_management
+    ignored_components:
+      - graphql_query
+
+  - name: utilization
+    product_stage_group: utilization
+    ignored_components:
+      - graphql_query
+
+  - name: seat_management
+    url: https://handbook.gitlab.com/handbook/engineering/development/fulfillment/seat-management/
+    manager: rhardarson
+    product_stage_group: seat_management
+    ignored_components:
+      - graphql_query
+
+  - name: vulnerability_research
+    product_stage_group: vulnerability_research
+    ignored_components:
+      - graphql_query
+
+  - name: fulfillment_platform
+    product_stage_group: fulfillment_platform
+    slack_alerts_channel: s_fulfillment_status
+    send_slo_alerts_to_team_slack_channel: true
+    ignored_components:
+      - graphql_query
+
+  - name: security_policies
+    product_stage_group: security_policies
+    slack_error_budget_channel: g_srm_security_policies
+    send_error_budget_weekly_to_slack: true
+
+  - name: knowledge
+    product_stage_group: knowledge
+    slack_error_budget_channel:
+      - g_knowledge
+      - s_plan
+    send_error_budget_weekly_to_slack: true
+    send_slo_alerts_to_team_slack_channel: true
+    slack_alerts_channel: g_knowledge
+
+  - name: cells_infrastructure
+    product_stage_group: cells_infrastructure
+    manager: nhxnguyen
+    slack_alerts_channel: g_cells_infrastructure
+
+  # Infrastructure Reliability
+
+  - name: reliability_unowned
+    url: https://handbook.gitlab.com/handbook/engineering/infrastructure/
+    label: team::Unowned
+
+  - name: database_operations
+    product_stage_group: database_operations
+    url: https://about.gitlab.com/handbook/engineering/infrastructure/team/reliability/database-reliability.html#ownership
+    manager: rmar1
+    label: team::Database Reliability
+    slack_channel: g_database_operations
+    slack_alerts_channel: dbo_alerts
+
+  # Security
+
+  - name: trust_and_safety
+    url: https://about.gitlab.com/handbook/security/security-operations/trustandsafety/
+
+  - name: infrasec_team
+    url: https://handbook.gitlab.com/handbook/security/product-security/infrastructure-security/
+    slack_alerts_channel: infrasec-notifications
+
+  - name: security_operations
+    url: https://handbook.gitlab.com/handbook/security/security-operations
+
+  - name: security_corporate
+    url: https://handbook.gitlab.com/handbook/security/corporate/team/
+    manager: dzhu
+    label: team::CorpSec
+
+  # Marketing
+
+  - name: developer_relations
+    url: https://about.gitlab.com/handbook/marketing/developer-relations/
+    slack_channel: developer-relations
+
+  # UX
+
+  - name: technical_writing
+    url: https://handbook.gitlab.com/handbook/product/ux/technical-writing/
+    slack_channel: docs
+
+  # Test and Tools Infrastructure Team
+
+  - name: test_tools_infrastructure
+    url: https://about.gitlab.com/handbook/marketing/developer-relations/
+    slack_alerts_channel: test-tools-infrastructure-team
+
+  # Data Access
+  - name: data-access:durability
+    url: https://about.gitlab.com/handbook/engineering/infrastructure/team/durability
+    manager: jarv
+    label: team::Durability
+    slack_alerts_channel: g_durability
+    product_stage_group: durability
+
+  # ClickHouse (virtual)
+  - name: clickhouse
+    slack_channel: f_clickhouse
+    slack_alerts_channel: f_clickhouse_infra_alerts
+    url: https://gitlab.com/groups/gitlab-org/maintainers/clickhouse/-/group_members?with_inherited_permissions=exclude
+    engagement_policy: # Link to doc that talks about engagement and escalation policy
+    oncall_schedule: # Link to pagerduty oncall schedule
+    send_slo_alerts_to_team_slack_channel: true
+
+  # Delivery
+
+  - name: release-and-deploy
+    slack_alerts_channel: g_delivery_alerts
+    send_slo_alerts_to_team_slack_channel: true
+    product_stage_group: release-and-deploy
+    ignored_components:
+      - graphql_query
+
+  - name: build
+    url: https://handbook.gitlab.com/handbook/engineering/infrastructure/core-platform/systems/distribution/#distribution-build-team
+    slack_channel: g_distribution
+    engagement_policy: # Link to doc that talks about engagement and escalation policy
+    oncall_schedule: # Link to pagerduty oncall schedule
+    product_stage_group: build
+    ignored_components:
+      - graphql_query
+
+  - name: operate
+    url: https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/gitlab-delivery/operate/
+    slack_channel: g_operate
+    product_stage_group: operate
+    send_slo_alerts_to_team_slack_channel: true
+    ignored_components:
+      - graphql_query
+
+  # Virtual team of release managers
+  - name: release-management
+    slack_alerts_channel: f_upcoming_release
+
+  # Dedicated
+
+  - name: switchboard
+    product_stage_group: switchboard
+    slack_channel: g_dedicated_switchboard
+
+  - name: environment_automation
+    product_stage_group: environment_automation
+    slack_channel: f_gitlab_dedicated
+
+  - name: pubsec_services
+    product_stage_group: pubsec_services
+    url: https://handbook.gitlab.com/handbook/engineering/infrastructure/team/gitlab-dedicated/us-public-sector-services/
+    manager: mckgl
+    label: "team::US PubSec"
+    slack_channel: g_dedicated-us-pubsec
+
+  # Production Engineering
+
+  - name: runway
+    product_stage_group: runway
+    url: https://handbook.gitlab.com/handbook/engineering/infrastructure/team/runway/
+    manager: jtoto-gtl
+    label: team::Runway
+    send_slo_alerts_to_team_slack_channel: true
+    slack_alerts_channel: f_runway_alerts
+
+  - name: observability
+    product_stage_group: observability
+    url: https://about.gitlab.com/handbook/engineering/infrastructure/team/scalability/#scalabilityobservability
+    manager: lmcandrew
+    label: team::Observability
+    slack_alerts_channel: g_infra_observability_alerts
+    send_slo_alerts_to_team_slack_channel: true
+    alerts:
+      - thanos
+      - ops
+      - gstg
+
+  - name: networking_and_incident_management
+    product_stage_group: networking_and_incident_management
+    url: https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/production-engineering/networking-and-incident-management/
+    manager: sabrams
+    label: "group::Networking & Incident Management"
+    slack_alerts_channel: g_networking_and_incident_management
+    send_slo_alerts_to_team_slack_channel: false
+    alerts:
+      - ops
+
+  # Developer Experience
+
+  - name: developer_tooling
+    product_stage_group: developer_tooling
+    url: https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/developer-experience/developer-tooling/
+    slack_channel: g_developer_tooling
+    slack_alerts_channel: g_developer_tooling
+
+  - name: development_analytics
+    product_stage_group: development_analytics
+    url: https://about.gitlab.com/handbook/engineering/infrastructure-platforms/developer-experience/development-analytics/
+    slack_channel: g_development_analytics
+    slack_alerts_channel: g_development_analytics
+
+  - name: performance_enablement
+    product_stage_group: performance_enablement
+    url: https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/developer-experience/performance-enablement/
+    slack_channel: g_performance_enablement
+    slack_alerts_channel: g_performance_enablement
+
+  - name: test_governance
+    product_stage_group: test_governance
+    url: https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/developer-experience/test-governance/
+    slack_channel: g_test_governance
+    slack_alerts_channel: g_test_governance
+
+  - name: feature_readiness
+    product_stage_group: feature_readiness
+    url: https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/developer-experience/feature-readiness/
+    slack_channel: g_feature_readiness
+    slack_alerts_channel: g_feature_readiness
+
+  - name: api
+    product_stage_group: api
+
+  - name: proj-engineering-portal
+    slack_alerts_channel: proj-engineering-portal
+    send_slo_alerts_to_team_slack_channel: true
+
+  - name: localization
+    product_stage_group: localization
+    url: https://handbook.gitlab.com/handbook/marketing/localization/
+    ignored_components:
+      - graphql_query

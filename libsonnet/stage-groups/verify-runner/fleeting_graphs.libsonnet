@@ -1,0 +1,254 @@
+local panels = import './panels.libsonnet';
+local panel = import 'grafana/time-series/panel.libsonnet';
+
+local provisionerInstancesSaturation() =
+  panel.timeSeries(
+    'Fleeting instances saturation',
+    legendFormat='{{shard}}',
+    format='percentunit',
+    query=|||
+      sum by(shard) (
+        fleeting_provisioner_instances{state=~"running|deleting", environment=~"$environment", stage=~"$stage", shard=~"${shard:pipe}"}
+      )
+      /
+      sum by(shard) (
+        fleeting_provisioner_max_instances{environment=~"$environment", stage=~"$stage", shard=~"${shard:pipe}"}
+      )
+    |||,
+  );
+
+local provisionerInstancesStates() =
+  panel.timeSeries(
+    'Fleeting instances states',
+    legendFormat='{{shard}}: {{state}}',
+    format='short',
+    query=|||
+      sum by(shard, state) (
+        fleeting_provisioner_instances{environment=~"$environment", stage=~"$stage", shard=~"${shard:pipe}"}
+      )
+    |||,
+  );
+
+local provisionerMissedUpdates() =
+  panel.timeSeries(
+    'Fleeting missed updates rate',
+    legendFormat='{{shard}}',
+    format='ops',
+    query=|||
+      sum by(shard) (
+        rate(
+          fleeting_provisioner_missed_updates_total{environment=~"$environment", stage=~"$stage", shard=~"${shard:pipe}"}[$__rate_interval]
+        )
+      )
+    |||,
+  );
+
+local provisionerInstanceOperationsRate() =
+  panel.timeSeries(
+    'Fleeting instance operations rate',
+    legendFormat='{{shard}}: {{operation}}',
+    format='ops',
+    query=|||
+      sum by(shard, operation) (
+        rate(
+          fleeting_provisioner_instance_operations_total{environment=~"$environment", stage=~"$stage", shard=~"${shard:pipe}"}[$__rate_interval]
+        )
+      )
+    |||,
+  );
+
+local provisionerInternalOperationsRate() =
+  panel.timeSeries(
+    'Fleeting internal operations rate',
+    legendFormat='{{shard}}: {{operation}}',
+    format='ops',
+    query=|||
+      sum by(shard, operation) (
+        rate(
+          fleeting_provisioner_internal_operations_total{environment=~"$environment", stage=~"$stage", shard=~"${shard:pipe}"}[$__rate_interval]
+        )
+      )
+    |||,
+  );
+
+local provisionerCreationTiming() =
+  panels.heatmap(
+    'Fleeting instance creation timing',
+    |||
+      sum by (le) (
+        rate(
+          fleeting_provisioner_instance_creation_time_seconds_bucket{environment=~"$environment", stage=~"$stage", shard=~"${shard:pipe}"}[$__rate_interval]
+        )
+      )
+    |||,
+    color_mode='spectrum',
+    color_colorScheme='Greens',
+    legend_show=true,
+    intervalFactor=2,
+  );
+
+local provisionerIsRunningTiming() =
+  panels.heatmap(
+    'Fleeting instance is_running timing',
+    |||
+      sum by (le) (
+        rate(
+          fleeting_provisioner_instance_is_running_time_seconds_bucket{environment=~"$environment", stage=~"$stage", shard=~"${shard:pipe}"}[$__rate_interval]
+        )
+      )
+    |||,
+    color_mode='spectrum',
+    color_colorScheme='Blues',
+    legend_show=true,
+    intervalFactor=2,
+  );
+
+local provisionerDeletionTiming() =
+  panels.heatmap(
+    'Fleeting instance deletion timing',
+    |||
+      sum by (le) (
+        rate(
+          fleeting_provisioner_instance_deletion_time_seconds_bucket{environment=~"$environment", stage=~"$stage", shard=~"${shard:pipe}"}[$__rate_interval]
+        )
+      )
+    |||,
+    color_mode='spectrum',
+    color_colorScheme='Reds',
+    legend_show=true,
+    intervalFactor=2,
+  );
+
+local provisionerInstanceLifeDuration() =
+  panels.heatmap(
+    'Fleeting instance life duration',
+    |||
+      sum by (le) (
+        rate(
+          fleeting_provisioner_instance_life_duration_seconds_bucket{environment=~"$environment", stage=~"$stage", shard=~"${shard:pipe}"}[$__rate_interval]
+        )
+      )
+    |||,
+    color_mode='spectrum',
+    color_colorScheme='Purples',
+    legend_show=true,
+    intervalFactor=2,
+  );
+
+local taskscalerTasksSaturation() =
+  panel.timeSeries(
+    'Taskscaler tasks saturation',
+    legendFormat='{{shard}}',
+    format='percentunit',
+    query=|||
+      sum by(shard) (
+        fleeting_taskscaler_tasks{environment=~"$environment", stage=~"$stage", shard=~"${shard:pipe}", state!~"idle|reserved"}
+      )
+      /
+      sum by(shard) (
+        fleeting_provisioner_max_instances{environment=~"$environment", stage=~"$stage", shard=~"${shard:pipe}"}
+        *
+        fleeting_taskscaler_max_tasks_per_instance{environment=~"$environment", stage=~"$stage", shard=~"${shard:pipe}"}
+      )
+    |||,
+  );
+
+local taskscalerMaxUseCountPerInstance() =
+  panel.timeSeries(
+    'Taskscaler max use count per instance',
+    legendFormat='{{shard}}',
+    format='short',
+    query=|||
+      sum by(shard) (
+        fleeting_taskscaler_max_use_count_per_instance{environment=~"$environment", stage=~"$stage", shard=~"${shard:pipe}"}
+      )
+    |||,
+  );
+
+local taskscalerOperationsRate() =
+  panel.timeSeries(
+    'Taskscaler operations rate',
+    legendFormat='{{shard}}: {{operation}}',
+    format='ops',
+    query=|||
+      sum by(shard, operation) (
+        rate(
+          fleeting_taskscaler_task_operations_total{environment=~"$environment", stage=~"$stage", shard=~"${shard:pipe}"}[$__rate_interval]
+        )
+      )
+    |||,
+  );
+
+local taskscalerTasks() =
+  panel.timeSeries(
+    'Taskscaler tasks',
+    legendFormat='{{shard}}: {{state}}',
+    format='short',
+    query=|||
+      sum by(shard, state) (
+        fleeting_taskscaler_tasks{environment=~"$environment", stage=~"$stage", shard=~"${shard:pipe}"}
+      )
+    |||,
+  );
+
+local taskscalerInstanceReadinessTiming() =
+  panels.heatmap(
+    'Taskscaler instance readiness timing',
+    |||
+      sum by (le) (
+        rate(
+          fleeting_taskscaler_task_instance_readiness_time_seconds_bucket{environment=~"$environment", stage=~"$stage", shard=~"${shard:pipe}"}[$__rate_interval]
+        )
+      )
+    |||,
+    color_mode='spectrum',
+    color_colorScheme='Oranges',
+    legend_show=true,
+    intervalFactor=2,
+  );
+
+local taskscalerScaleOperationsRate() =
+  panel.timeSeries(
+    'Taskscaler scale operations rate',
+    legendFormat='{{shard}}: {{operation}}',
+    format='ops',
+    query=|||
+      sum by(shard, operation) (
+        rate(
+          fleeting_taskscaler_scale_operations_total{environment=~"$environment", stage=~"$stage", shard=~"${shard:pipe}"}[$__rate_interval]
+        )
+      )
+    |||,
+  );
+
+local taskscalerDesiredInstances() =
+  panel.timeSeries(
+    'Taskscaler desired instances',
+    legendFormat='{{shard}}',
+    format='short',
+    min=null,
+    query=|||
+      sum by(shard) (
+        fleeting_taskscaler_desired_instances{environment=~"$environment", stage=~"$stage", shard=~"${shard:pipe}"}
+      )
+    |||,
+  );
+
+{
+  provisionerInstancesSaturation:: provisionerInstancesSaturation,
+  provisionerInstancesStates:: provisionerInstancesStates,
+  provisionerMissedUpdates:: provisionerMissedUpdates,
+  provisionerInstanceOperationsRate:: provisionerInstanceOperationsRate,
+  provisionerInternalOperationsRate:: provisionerInternalOperationsRate,
+  provisionerCreationTiming:: provisionerCreationTiming,
+  provisionerIsRunningTiming:: provisionerIsRunningTiming,
+  provisionerDeletionTiming:: provisionerDeletionTiming,
+  provisionerInstanceLifeDuration:: provisionerInstanceLifeDuration,
+  taskscalerTasksSaturation:: taskscalerTasksSaturation,
+  taskscalerMaxUseCountPerInstance:: taskscalerMaxUseCountPerInstance,
+  taskscalerOperationsRate:: taskscalerOperationsRate,
+  taskscalerTasks:: taskscalerTasks,
+  taskscalerDesiredInstances:: taskscalerDesiredInstances,
+  taskscalerInstanceReadinessTiming:: taskscalerInstanceReadinessTiming,
+  taskscalerScaleOperationsRate:: taskscalerScaleOperationsRate,
+}

@@ -1,0 +1,17 @@
+{
+  "order": 3,
+  "index_patterns": [
+    "apm-*-error-*",
+    "apm-*-metric-*",
+    "apm-*-profile-*",
+    "apm-*-span-*",
+    "apm-*-transaction-*"
+  ],
+  "settings": {
+    "index": {
+      "lifecycle": {
+        "name": "gitlab-apm-default-ilm-policy"
+      }
+    }
+  }
+}
